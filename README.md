@@ -35,16 +35,18 @@
 ## Todo
 
 - [ ] Review old code and test all commands
+- [ ] Convert icon into Favicon
 - [ ] Put together list of common commands and what they do
 - [ ] Add common keyboard shortcuts
 - [ ] Add full boot sequence on first load
 - [ ] Remove install command
-- [ ] Fix whoami command
+- [X] Fix whoami command
 - [ ] Fix theming
 - [ ] Fix wget
-- [ ] Store settings in browser
+- [ ] Fix/add JP easter egg
+- [ ] Add Lost easter egg
+- [ ] Store settings, files and other in browser IndexedDB
 - [ ] replicate nano text editor
-- [ ] SSH [?]
 
 ## License
 

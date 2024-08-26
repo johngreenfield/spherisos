@@ -13,6 +13,22 @@ util.getDocHeight = function () {
     );
 };
 
+let visitorIp = "";
+fetch("getrealip.php").then((response) => {
+    if(!response.ok){ // Before parsing (i.e. decoding) the JSON data,
+        // check for any errors.
+        // In case of an error, throw.
+        throw new Error("Something went wrong!");
+    }
+
+    return response.json(); // Parse the JSON data.
+})
+.then((data) => {
+    visitorIp = data;
+})
+.catch((error) => {
+        visitorIp = "Unknown";
+});
 
 // TODO(ericbidelman): add fallback to html5 audio.
 function Sound(opt_loop) {
@@ -108,7 +124,7 @@ var Terminal = Terminal || function (containerId) {
     container_.insertAdjacentHTML('beforeEnd',
         ['<output></output>',
          '<div id="input-line" class="input-line hidden">',
-         '<div class="prompt">$</div><div><input class="cmdline" spellcheck="false" autofocus /></div>',
+         '<div class="prompt">$</div><div><input id="cmdline" class="cmdline" spellcheck="false" autofocus /></div>',
          '</div>'].join(''));
     var cmdLine_ = container_.querySelector('#input-line .cmdline');
     var output_ = container_.querySelector('output');
@@ -512,30 +528,44 @@ var Terminal = Terminal || function (containerId) {
                     if (!url) {
                         output(['usage: ', cmd, ' missing URL'].join(''));
                         break;
-                    } else if (url.search('^http://') == -1) {
-                        url = 'http://' + url;
+                    } else if (url.search('^https://') == -1) {
+                        url = 'https://' + url;
                     }
-                    var xhr = new XMLHttpRequest();
-                    xhr.onload = function (e) {
-                        if (this.status == 200 && this.readyState == 4) {
-                            output('<textarea>' + this.response + '</textarea>');
-                        } else {
-                            output('ERROR: ' + this.status + ' ' + this.statusText);
-                        }
-                    };
-                    xhr.onerror = function (e) {
-                        output('ERROR: ' + this.status + ' ' + this.statusText);
-                        output('Could not fetch ' + url);
-                    };
-                    xhr.open('GET', url, true);
-                    xhr.send();
+                    // var xhr = new XMLHttpRequest();
+                    // xhr.onload = function (e) {
+                    //     if (this.status == 200 && this.readyState == 4) {
+                    //         output('<textarea>' + this.response + '</textarea>');
+                    //     } else {
+                    //         output('ERROR: ' + this.status + ' ' + this.statusText);
+                    //     }
+                    // };
+                    // xhr.onerror = function (e) {
+                    //     output('ERROR: ' + this.status + ' ' + this.statusText);
+                    //     output('Could not fetch ' + url);
+                    // };
+                    // xhr.open('GET', url, true);
+                    // xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencode');
+                    // xhr.send();
+                    // fetch(url).then(response => {
+                    //     if(!response.ok) {
+                    //         throw new Error("HTTP Error " + response.status);
+                    //     }
+
+                    //     const tr = response.text();
+                    //     output(tr);
+                    // });
+                    fetch(url).then((response) => response.text()).then(data => {
+                        const outputText = data;
+                        output(outputText);
+                    });
+                    
                     break;
                 case 'who':
                     output('<div>John Greenfield <a href="mailto:john@john-greenfield.co.uk" class="hyperlink" target="_blank">&lt;john@john-greenfield.co.uk&gt;</a></div>');
                     output('<div>Web Developer - HTML5/CSS3, JavaScript, ASP.Net, PHP</div>');
                     break;
                 case 'whoami':
-                    output('<span class="userId">guest@john-greenfield.co.uk</span> :~ Your IP Address is: ' + visitorIP + ', and you are based in: ' + visitorCountry);
+                    output('<span class="userId">guest@john-greenfield.co.uk</span> :~ Your IP Address is: ' + visitorIp);
                     break;
                 default:
                     if (cmd) {
@@ -718,25 +748,35 @@ var Terminal = Terminal || function (containerId) {
             output('');
             output('<div>Connecting...</div><br />');
             setTimeout(function () { 
-                output('<div>Connection received from: ' + visitorIP + '</div><br />');
+                output('<div>Connection received from: ' + visitorIp + '</div><br />');
             }, 500);
+            setTimeout(function () {
+                clear_(this);
+            }, 1250)
             setTimeout(function () { 
                 output('<div>Welcome to ' + document.title +
                        '! (v' + VERSION_ + ')</div>');
                 output((new Date()).toLocaleString());
+            }, 2000);
+            setTimeout(function () {
                 output('<p><strong>Please Note:</strong> This software is still under development</p>');
+            },2500)
+            setTimeout(function () {
                 output('<p>Documentation: Enter "help" or press &lt;esc&gt;</p>');
-            }, 1500);
+            },3000)
             setTimeout(function () {
                 document.getElementById('input-line').classList.toggle('hidden');
-            }, 2000)
+            }, 3500)
+            setTimeout(function () {
+                document.getElementById('cmdline').focus();
+            }, 4000)
 
             if (!!!window.requestFileSystem) {
                 setTimeout(function () {
                     output('<div>Sorry! The FileSystem APIs are not available in your browser.</div>');
                     output('<div>I recommend changing your browser to Google Chrome to take <br />advantage of this sites advanced features.</div>')
                     return;
-                }, 2000);
+                }, 4500);
             }
 
             var type = persistent ? window.PERSISTENT : window.TEMPORARY;
