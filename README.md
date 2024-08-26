@@ -4,23 +4,18 @@
 
 ## Table of Contents
 
-- [Installation](#installation)
-- [Usage](#usage)
 - [Features](#features)
+- [Commands](#commands)
 - [Contributing](#contributing)
 - [Todo](#todo)
 - [License](#license)
 
-## Installation
-
-
-
-## Usage
-
-
-
 ## Features
 
+
+
+## Commands
+'cat', 'cd', 'cp', 'clear', 'date', 'help', 'install', 'ls', 'mkdir', 'mv', 'open', 'pwd', 'rm', 'rmdir', 'theme', 'version', 'whoami', 'wget'
 
 
 ## Contributing

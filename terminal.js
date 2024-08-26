@@ -14,7 +14,7 @@ util.getDocHeight = function () {
 };
 
 let visitorIp = "";
-fetch("getrealip.php").then((response) => {
+fetch("ipinfo.php").then((response) => {
     if(!response.ok){ // Before parsing (i.e. decoding) the JSON data,
         // check for any errors.
         // In case of an error, throw.
@@ -30,7 +30,7 @@ fetch("getrealip.php").then((response) => {
         visitorIp = "Unknown";
 });
 
-// TODO(ericbidelman): add fallback to html5 audio.
+// TODO: add fallback to html5 audio.
 function Sound(opt_loop) {
     var self_ = this;
     var context_ = null;
@@ -86,10 +86,10 @@ var Terminal = Terminal || function (containerId) {
     window.requestFileSystem = window.requestFileSystem ||
                                window.webkitRequestFileSystem;
 
-    const VERSION_ = '0.0.2/ALPHA';
+    const VERSION_ = '0.0.3/ALPHA';
     const CMDS_ = [
       'cat', 'cd', 'cp', 'clear', 'date', 'help', 'install', 'ls', 'mkdir', 'mv',
-      'open', 'pwd', 'rm', 'rmdir', 'theme', 'version', 'who', 'whoami', 'wget'
+      'open', 'pwd', 'rm', 'rmdir', 'theme', 'version', 'whoami', 'wget'
     ];
     const THEMES_ = ['default', 'light', 'monitor', 'linux'];
 
@@ -130,7 +130,7 @@ var Terminal = Terminal || function (containerId) {
     var output_ = container_.querySelector('output');
     var interlace_ = document.querySelector('.interlace');
     var bell_ = new Sound(false);
-    bell_.load('bell.ogg', false);
+    bell_.load('assets/sounds/bell.ogg', false);
 
     // Hackery to resize the interlace background image as the container grows.
     output_.addEventListener('DOMSubtreeModified', function (e) {
@@ -223,14 +223,16 @@ var Terminal = Terminal || function (containerId) {
     function processNewCommand_(e) {
 
         // Beep on backspace and no value on command line.
-        if (!this.value && e.keyCode == 8) {
-            bell_.play();
+        if (!this.value && e.key === 'Backspace') {
+            // bell_.play();
+            console.log('Backspace');
             return;
         }
 
-        if (e.keyCode == 9) { // Tab
+        if (e.key === 'Tab') { // Tab
             e.preventDefault();
-            // TODO(ericbidelman): Implement tab suggest.
+            console.log('Tab key');
+            // TODO: Implement tab suggest.
         } else if (e.keyCode == 13) { // enter
 
             // Save shell history.
@@ -249,8 +251,8 @@ var Terminal = Terminal || function (containerId) {
             output_.appendChild(line);
 
             // Parse out command, args, and trim off whitespace.
-            // TODO(ericbidelman): Support multiple comma separated commands.
-            // TODO(johngreenfield): Enhance Documentation (help) for individual commands
+            // TODO: Support multiple comma separated commands.
+            // TODO: Enhance Documentation (help) for individual commands
             if (this.value && this.value.trim()) {
                 var args = this.value.split(' ').filter(function (val, i) {
                     return val;
@@ -294,17 +296,17 @@ var Terminal = Terminal || function (containerId) {
                     break;
                 case 'install':
                     // Check is installed.
-                    if (window.chrome && window.chrome.app) {
-                        if (!window.chrome.app.isInstalled) {
-                            try {
-                                chrome.app.install();
-                            } catch (e) {
-                                alert(e + '\nEnable is about:flags');
-                            }
-                        } else {
-                            output('This app is already installed.');
-                        }
-                    }
+                    // if (window.chrome && window.chrome.app) {
+                    //     if (!window.chrome.app.isInstalled) {
+                    //         try {
+                    //             chrome.app.install();
+                    //         } catch (e) {
+                    //             alert(e + '\nEnable is about:flags');
+                    //         }
+                    //     } else {
+                    //         output('This app is already installed.');
+                    //     }
+                    // }
                     break;
                 case 'ls':
                     ls_(function (entries) {
@@ -430,6 +432,7 @@ var Terminal = Terminal || function (containerId) {
 
                     open_(cmd, fileName, function (fileEntry) {
                         var myWin = window.open(fileEntry.toURL(), 'mywin');
+                        console.log(fileEntry);
                     });
 
                     break;
@@ -497,7 +500,7 @@ var Terminal = Terminal || function (containerId) {
                     }
                     if (!magicWord_) {
                         magicWord_ = new Sound(true);
-                        magicWord_.load('magic_word.mp3', false, function () {
+                        magicWord_.load('assets/sounds/magic_word.mp3', false, function () {
                             magicWord_.play();
                         });
                     } else {
@@ -522,6 +525,7 @@ var Terminal = Terminal || function (containerId) {
                 case 'version':
                 case 'ver':
                     output('Version: ' + VERSION_);
+                    output('<div>Built by John Greenfield <a href="mailto:info@johngreenfield.dev" class="hyperlink" target="_blank">&lt;info@johngreenfield.dev&gt;</a></div>');
                     break;
                 case 'wget':
                     var url = args[0];
@@ -555,14 +559,9 @@ var Terminal = Terminal || function (containerId) {
                     //     output(tr);
                     // });
                     fetch(url).then((response) => response.text()).then(data => {
-                        const outputText = data;
-                        output(outputText);
+                        output(data);
                     });
                     
-                    break;
-                case 'who':
-                    output('<div>John Greenfield <a href="mailto:john@john-greenfield.co.uk" class="hyperlink" target="_blank">&lt;john@john-greenfield.co.uk&gt;</a></div>');
-                    output('<div>Web Developer - HTML5/CSS3, JavaScript, ASP.Net, PHP</div>');
                     break;
                 case 'whoami':
                     output('<span class="userId">guest@john-greenfield.co.uk</span> :~ Your IP Address is: ' + visitorIp);
@@ -741,42 +740,43 @@ var Terminal = Terminal || function (containerId) {
 
     return {
         initFS: function (persistent, size) {
-            output('');
-            output('');
-            output('');
-            output('');
-            output('');
-            output('<div>Connecting...</div><br />');
+            output('<div>Connecting, please wait...</div><br />');
             setTimeout(function () { 
                 output('<div>Connection received from: ' + visitorIp + '</div><br />');
             }, 500);
+            setTimeout(function () { 
+                output('Loading OS');
+            }, 1000);
+            setTimeout(function () { 
+                output('.');
+            }, 1250);
+            setTimeout(function () { 
+                output('.');
+            }, 1500);
+            setTimeout(function () { 
+                output('.');
+            }, 1750);
             setTimeout(function () {
                 clear_(this);
-            }, 1250)
+            }, 2500);
             setTimeout(function () { 
                 output('<div>Welcome to ' + document.title +
                        '! (v' + VERSION_ + ')</div>');
                 output((new Date()).toLocaleString());
-            }, 2000);
-            setTimeout(function () {
                 output('<p><strong>Please Note:</strong> This software is still under development</p>');
-            },2500)
-            setTimeout(function () {
                 output('<p>Documentation: Enter "help" or press &lt;esc&gt;</p>');
-            },3000)
+            }, 3000);
             setTimeout(function () {
                 document.getElementById('input-line').classList.toggle('hidden');
-            }, 3500)
-            setTimeout(function () {
                 document.getElementById('cmdline').focus();
-            }, 4000)
+            }, 3500);
 
             if (!!!window.requestFileSystem) {
                 setTimeout(function () {
                     output('<div>Sorry! The FileSystem APIs are not available in your browser.</div>');
                     output('<div>I recommend changing your browser to Google Chrome to take <br />advantage of this sites advanced features.</div>')
                     return;
-                }, 4500);
+                }, 4000);
             }
 
             var type = persistent ? window.PERSISTENT : window.TEMPORARY;

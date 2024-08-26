@@ -5,7 +5,7 @@
 
 (function () {
     var term = new Terminal('container');
-    term.initFS(false, 1024 * 1024);
+    term.initFS(); //false, 1024 * 1024
 
     if (document.location.hash) {
         var theme = document.location.hash.substring(1).split('=')[1];

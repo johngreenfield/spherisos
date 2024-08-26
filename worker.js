@@ -42,9 +42,6 @@ self.onmessage = function (e) {
                 '/var/www/htdocs/css/': ['main.css'],
                 '/var/www/htdocs/js/': ['main.js'],
                 '/var/www/htdocs/': ['blank.html', 'index.html'],
-                '/Users/john/cupcakes/': [
-                  'chocolate.png', 'white.png', 'pink.png', 'mini.png'],
-                'Users/bob/TOP_SECRET/': ['html5_rocks.txt']
             };
 
             for (var dir in dirs) {
