@@ -535,36 +535,13 @@ var Terminal = Terminal || function (containerId) {
                     } else if (url.search('^https://') == -1) {
                         url = 'https://' + url;
                     }
-                    // var xhr = new XMLHttpRequest();
-                    // xhr.onload = function (e) {
-                    //     if (this.status == 200 && this.readyState == 4) {
-                    //         output('<textarea>' + this.response + '</textarea>');
-                    //     } else {
-                    //         output('ERROR: ' + this.status + ' ' + this.statusText);
-                    //     }
-                    // };
-                    // xhr.onerror = function (e) {
-                    //     output('ERROR: ' + this.status + ' ' + this.statusText);
-                    //     output('Could not fetch ' + url);
-                    // };
-                    // xhr.open('GET', url, true);
-                    // xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencode');
-                    // xhr.send();
-                    // fetch(url).then(response => {
-                    //     if(!response.ok) {
-                    //         throw new Error("HTTP Error " + response.status);
-                    //     }
-
-                    //     const tr = response.text();
-                    //     output(tr);
-                    // });
                     fetch(url).then((response) => response.text()).then(data => {
                         output(data);
                     });
                     
                     break;
                 case 'whoami':
-                    output('<span class="userId">guest@john-greenfield.co.uk</span> :~ Your IP Address is: ' + visitorIp);
+                    output('<span class="userId">guest@johngreenfield.dev</span> :~ Your IP Address is: ' + visitorIp);
                     break;
                 default:
                     if (cmd) {

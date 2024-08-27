@@ -30,7 +30,7 @@
 ## Todo
 
 - [ ] Review old code and test all commands
-- [ ] Convert icon into Favicon
+- [X] Convert icon into Favicon
 - [ ] Put together list of common commands and what they do
 - [ ] Add common keyboard shortcuts
 - [ ] Add full boot sequence on first load
