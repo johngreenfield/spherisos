@@ -1,6 +1,6 @@
 # SpherisOS | A Browser-Based Terminal Emulator
 
-
+Insert description
 
 ## Table of Contents
 
@@ -12,11 +12,12 @@
 
 ## Features
 
+Add list of features
 
 
 ## Commands
-'cat', 'cd', 'cp', 'clear', 'date', 'help', 'install', 'ls', 'mkdir', 'mv', 'open', 'pwd', 'rm', 'rmdir', 'theme', 'version', 'whoami', 'wget'
 
+'cat', 'cd', 'cp', 'clear', 'date', 'help', 'install', 'ls', 'mkdir', 'mv', 'open', 'pwd', 'rm', 'rmdir', 'theme', 'version', 'whoami', 'wget'
 
 ## Contributing
 
@@ -31,14 +32,15 @@
 
 - [X] Review old code and test all commands
 - [X] Convert icon into Favicon
+- [X] Fix install command
+- [X] Fix whoami command
+- [X] Fix wget
+- [ ] Fix theming
 - [ ] Put together list of common commands and what they do
 - [ ] Add common keyboard shortcuts
 - [ ] Add full boot sequence on first load
-- [X] Fix install command
-- [X] Fix whoami command
-- [ ] Fix theming
-- [X] Fix wget
 - [ ] If installed, disable install method
+- [ ] Repair sounds
 - [ ] Fix/add JP easter egg
 - [ ] Add Lost easter egg
 - [ ] Store settings, files and other in browser IndexedDB
