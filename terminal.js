@@ -198,7 +198,6 @@ var Terminal = Terminal || function (containerId) {
 
         // Clear the screen.
         if ((e.ctrlKey || e.metaKey) && e.key == 'l') { // crtl+l
-            container_.classList.toggle('fullscreen');
             clear_(this);
             e.preventDefault();
             e.stopPropagation();
