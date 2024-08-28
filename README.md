@@ -29,12 +29,12 @@
 
 ## Todo
 
-- [ ] Review old code and test all commands
+- [X] Review old code and test all commands
 - [X] Convert icon into Favicon
 - [ ] Put together list of common commands and what they do
 - [ ] Add common keyboard shortcuts
 - [ ] Add full boot sequence on first load
-- [ ] Remove install command
+- [ ] Fix install command
 - [X] Fix whoami command
 - [ ] Fix theming
 - [ ] Fix wget

@@ -115,7 +115,7 @@ body {
 .dim > * {
   opacity: 0.4;
 }
-.dim .help {
+.dim .modal {
   opacity: 1;
 }
 iframe#fsn {
@@ -244,7 +244,7 @@ button:not([disabled]):active {
 button[disabled] {
   color: #ccc;
 }
-.help {
+.modal {
   font-family: 'Droid Sans', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   position: fixed;
@@ -261,11 +261,11 @@ button[disabled] {
   user-select: none;
   font-size: 10pt;
 }
-.help,
-.help > section {
+.modal,
+.modal > section {
   border-radius: 10px;
 }
-.help > section {
+.modal > section {
   padding: 10px;
   background: rgba(255, 255, 255, 0.3);
   -webkit-box-shadow: 3px 3px 5px rgba(0,0,0,0.6);
@@ -274,20 +274,20 @@ button[disabled] {
   position: relative;
   width: 610px;
 }
-.help section > div:first-child {
+.modal section > div:first-child {
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
 }
-.help section > div:last-child {
+.modal section > div:last-child {
   padding-top: 0;
   border-bottom-left-radius: 10px;
   border-bottom-right-radius: 10px;
 }
-.help > section > div {
+.modal > section > div {
   background: rgba(0, 0, 0, 1);
   padding: 20px;
 }
-.help h1 {
+.modal h1 {
   padding-bottom: 8px;
   margin-top: 0;
   margin-bottom: 25px;
@@ -301,18 +301,18 @@ button[disabled] {
   -webkit-margin-end: 0px;
   font-weight: bold;
 }
-.help h2 {
+.modal h2 {
   padding-bottom: 8px;
   margin-top: 0;
   margin-bottom: 25px;
   border-bottom: 1px solid #fff;
   color: #996600;
 }
-.help p strong {
+.modal p strong {
   width: 60px;
   display: inline-block;
 }
-.help #close {
+.modal #close {
   border-radius: 20px;
   padding: 2px 6px 2px 7px;
   border: 2px solid #fff;
@@ -324,11 +324,11 @@ button[disabled] {
   font-weight: bold;
   line-height: 17px;
 }
-.help #close:active {
+.modal #close:active {
   right: 19px;
   top: 21px;
 }
-.help .shortcuts {
+.modal .shortcuts {
   -webkit-columns: 1;
   columns: 1;
 }

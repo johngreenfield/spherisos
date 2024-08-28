@@ -15,10 +15,10 @@
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
 </head>
 <body>
-    <aside class="help hidden">
+    <aside id="help" class="modal hidden">
         <section>
             <div>
-                <h1>About SpherisOS</h1>
+                <h1>SpherisOS</h1>
                 <p>A Command-line terminal shell built with HTML5 and JavaScript.</p>
                 <p>
                     The aim of SpherisOS is to showcase some of the more advanced features<br />
@@ -28,7 +28,7 @@
                 <p>By: John Greenfield &lt;john@john-greenfield.co.uk&gt;</p>
             </div>
             <div>
-                <span onclick="toggleHelp()" id="close">x</span>
+                <span onclick="toggleModal('#help')" id="close">x</span>
                 <h2>Keyboard shortcuts</h2>
                 <div class="shortcuts">
                     <p><strong>&lt;ctrl&gt; + s</strong> : Toggle CRT monitor flicker effect</p>
@@ -38,9 +38,16 @@
         </section>
     </aside>
 
-    <aside class="install hidden">
+    <aside id="install" class="modal hidden">
         <section>
-            
+            <div>
+                <h2>Install SpherisOS Locally</h2>
+                <p>Click the button below to install SpherisOS locally.</p>
+            </div>
+            <div>
+                <span onclick="toggleModal('#install')" id="close">x</span>
+                <button id="buttonInstall" class="button">Install SpherisOS</button>
+            </div>
         </section>
     </aside>
 

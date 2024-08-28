@@ -296,6 +296,7 @@ var Terminal = Terminal || function (containerId) {
                     break;
                 case 'install':
                     // Check is installed.
+                    // TODO: Show message stating already installed, do not open modal
                     // if (window.chrome && window.chrome.app) {
                     //     if (!window.chrome.app.isInstalled) {
                     //         try {
@@ -307,6 +308,8 @@ var Terminal = Terminal || function (containerId) {
                     //         output('This app is already installed.');
                     //     }
                     // }
+                    // startInstall();
+                    toggleModal('#install');
                     break;
                 case 'ls':
                     ls_(function (entries) {
@@ -537,7 +540,9 @@ var Terminal = Terminal || function (containerId) {
                     }
                     fetch(url).then((response) => response.text()).then(data => {
                         output(data);
-                    });
+                    }).catch((error) => {  
+                        output('Request failed', error);
+                    });;
                     
                     break;
                 case 'whoami':
@@ -720,40 +725,49 @@ var Terminal = Terminal || function (containerId) {
             output('<div>Connecting, please wait...</div><br />');
             setTimeout(function () { 
                 output('<div>Connection received from: ' + visitorIp + '</div><br />');
-            }, 500);
-            setTimeout(function () { 
-                output('Loading OS');
             }, 1000);
             setTimeout(function () { 
-                output('.');
-            }, 1250);
-            setTimeout(function () { 
-                output('.');
+                output('Loading OS');
             }, 1500);
             setTimeout(function () { 
                 output('.');
             }, 1750);
+            setTimeout(function () { 
+                output('.');
+            }, 2000);
+            setTimeout(function () { 
+                output('.');
+            }, 2250);
+            setTimeout(function () { 
+                output('.');
+            }, 2750);
+            setTimeout(function () { 
+                output('.');
+            }, 3000);
+            setTimeout(function () { 
+                output('<span class="complete">done!</span>');
+            }, 3250);
             setTimeout(function () {
                 clear_(this);
-            }, 2500);
+            }, 3750);
             setTimeout(function () { 
                 output('<div>Welcome to ' + document.title +
                        '! (v' + VERSION_ + ')</div>');
                 output((new Date()).toLocaleString());
                 output('<p><strong>Please Note:</strong> This software is still under development</p>');
                 output('<p>Documentation: Enter "help" or press &lt;esc&gt;</p>');
-            }, 3000);
+            }, 4000);
             setTimeout(function () {
                 document.getElementById('input-line').classList.toggle('hidden');
                 document.getElementById('cmdline').focus();
-            }, 3500);
+            }, 4250);
 
             if (!!!window.requestFileSystem) {
                 setTimeout(function () {
                     output('<div>Sorry! The FileSystem APIs are not available in your browser.</div>');
                     output('<div>I recommend changing your browser to Google Chrome to take <br />advantage of this sites advanced features.</div>')
                     return;
-                }, 4000);
+                }, 4500);
             }
 
             var type = persistent ? window.PERSISTENT : window.TEMPORARY;
