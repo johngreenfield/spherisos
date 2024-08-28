@@ -34,10 +34,11 @@
 - [ ] Put together list of common commands and what they do
 - [ ] Add common keyboard shortcuts
 - [ ] Add full boot sequence on first load
-- [ ] Fix install command
+- [X] Fix install command
 - [X] Fix whoami command
 - [ ] Fix theming
-- [ ] Fix wget
+- [X] Fix wget
+- [ ] If installed, disable install method
 - [ ] Fix/add JP easter egg
 - [ ] Add Lost easter egg
 - [ ] Store settings, files and other in browser IndexedDB

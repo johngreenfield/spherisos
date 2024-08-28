@@ -176,11 +176,30 @@ var Terminal = Terminal || function (containerId) {
 
     function keyboardShortcutHandler_(e) {
         // Toggle CRT screen flicker.
-        if ((e.ctrlKey || e.metaKey) && e.keyCode == 83) { // crtl+s
+        if ((e.ctrlKey || e.metaKey) && e.key == 's') { // crtl+s
             container_.classList.toggle('flicker');
             output('<div>Screen flicker: ' +
                    (container_.classList.contains('flicker') ? 'on' : 'off') +
                    '</div>');
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        // Toggle Fullscreen Mode.
+        if ((e.ctrlKey || e.metaKey) && e.key == 'f') { // crtl+f
+            container_.classList.toggle('fullscreen');
+            toggleFullScreen();
+            output('<div>Full screen mode: ' +
+                   (container_.classList.contains('fullscreen') ? 'on' : 'off') +
+                   '</div>');
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        // Clear the screen.
+        if ((e.ctrlKey || e.metaKey) && e.key == 'l') { // crtl+l
+            container_.classList.toggle('fullscreen');
+            clear_(this);
             e.preventDefault();
             e.stopPropagation();
         }
@@ -722,6 +741,7 @@ var Terminal = Terminal || function (containerId) {
 
     return {
         initFS: function (persistent, size) {
+            toggleFullScreen();
             output('<div>Connecting, please wait...</div><br />');
             setTimeout(function () { 
                 output('<div>Connection received from: ' + visitorIp + '</div><br />');

@@ -3,6 +3,14 @@
     document.body.classList.toggle('dim');
 }
 
+function toggleFullScreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  }
+
 (function () {
     let term = new Terminal('container');
     term.initFS(); //false, 1024 * 1024
