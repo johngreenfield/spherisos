@@ -1,0 +1,10 @@
+NAME="NexusOS"
+VERSION="2.60-RELEASE"
+ID=nexusos
+ID_LIKE=unix
+PRETTY_NAME="NexusOS 2026.2"
+HOME_URL="https://johngreenfield.dev"
+AUTHOR="John Greenfield <john@nexuslabs.solutions>"
+ARCHITECTURE="browser-wasm-vfs"
+STORAGE_BACKEND="IndexedDB (idb-keyval)"
+BUILD_SYSTEM="TypeScript + Vite"

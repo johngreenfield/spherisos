@@ -1,0 +1,11 @@
+======================================================================
+  JOHN GREENFIELD — CONTACT & SOCIAL CHANNELS
+======================================================================
+
+Website:     https://johngreenfield.dev
+Company:     https://nexuslabs.solutions
+GitHub:      https://github.com/johngreenfield
+LinkedIn:    https://linkedin.com/in/johngreenfield
+Email:       john@nexuslabs.solutions
+
+(Tip: You can use `open <url>` to launch links directly in a new tab!)

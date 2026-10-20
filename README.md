@@ -1,50 +1,50 @@
-# SpherisOS | A Browser-Based Terminal Emulator
+# NexusOS | Browser-Based UNIX Terminal Emulator & Portfolio
 
-Insert description
+NexusOS is an authentic, retro CRT-styled browser-based UNIX terminal emulator and interactive portfolio for **John Greenfield**, Founder & Lead Developer at **Nexus Labs Solutions Ltd**.
 
-## Table of Contents
-
-- [Features](#features)
-- [Commands](#commands)
-- [Contributing](#contributing)
-- [Todo](#todo)
-- [License](#license)
+Built with modern TypeScript, Vite, Web Audio API, and an IndexedDB-backed Virtual File System (VFS).
 
 ## Features
 
-Add list of features
+- **POSIX-Compliant VFS**: Hierarchical file system with standard paths (`/home/john`, `/etc`, `/bin`), relative/absolute navigation (`..`, `~`), and IndexedDB persistence.
+- **CRT Phosphor Emulation**: Pure CSS scanline interlace overlays, curved vignette, subtle CRT phosphor glow, screen flicker, and multiple retro monitor themes (Amber, Green Matrix, Cyberpunk, Linux, Monochrome, Commodore 64).
+- **Web Audio Engine**: Authentic retro mechanical keystrokes, bell tones, and easter eggs powered by the Web Audio API with autoplay policy unlock.
+- **Rich Command Shell**: Over 20 built-in commands including `cat`, `cd`, `ls`, `mkdir`, `rm`, `touch`, `cp`, `mv`, `neofetch`, `theme`, `weather`, `curl`, `tree`, `history`, `reset-fs`, and more.
+- **Interactive Portfolio**: Project showcases, markdown viewer with ANSI styling, and quick-click terminal interaction.
+- **Mobile Responsive**: Virtual touch control bar with `TAB`, directional arrows, `CLS`, and quick help triggers.
 
+## Quick Start
 
-## Commands
+```bash
+# Install dependencies
+npm install
 
-'cat', 'cd', 'cp', 'clear', 'date', 'help', 'install', 'ls', 'mkdir', 'mv', 'open', 'pwd', 'rm', 'rmdir', 'theme', 'version', 'whoami', 'wget'
+# Start Vite dev server
+npm run dev
 
-## Contributing
+# Build production bundle
+npm run build
 
-1. Fork the repository
-2. Create a new branch (`git checkout -b feature-branch`)
-3. Make your changes
-4. Commit your changes (`git commit -am 'Add new feature'`)
-5. Push to the branch (`git push origin feature-branch`)
-6. Submit a pull request
+# Preview production build locally
+npm run preview
+```
 
-## Todo
+## Available Commands
 
-- [X] Review old code and test all commands
-- [X] Convert icon into Favicon
-- [X] Fix install command
-- [X] Fix whoami command
-- [X] Fix wget
-- [ ] Fix theming
-- [ ] Put together list of common commands and what they do
-- [ ] Add common keyboard shortcuts
-- [ ] Add full boot sequence on first load
-- [ ] If installed, disable install method
-- [ ] Repair sounds
-- [ ] Fix/add JP easter egg
-- [ ] Add Lost easter egg
-- [ ] Store settings, files and other in browser IndexedDB
-- [ ] replicate nano text editor
+| Command | Description |
+| :--- | :--- |
+| `ls`, `cd`, `pwd` | Directory navigation and inspection |
+| `cat`, `head`, `tail` | Read file contents |
+| `mkdir`, `touch`, `rm`, `cp`, `mv` | File system manipulation |
+| `theme [name]` | Switch CRT phosphor monitor palette |
+| `neofetch` | Display system summary and ASCII badge |
+| `weather [city]` | Real-time live weather lookup |
+| `tree` | Recursive directory tree visualization |
+| `curl <url>` | Client-side HTTP fetch utility |
+| `history` | Command history buffer |
+| `reset-fs` | Restore VFS to default seed |
+| `version` / `whoami` | OS release and network identity |
+| `help` | Interactive command reference manual |
 
 ## License
 

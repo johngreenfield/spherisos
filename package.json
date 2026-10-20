@@ -1,0 +1,23 @@
+{
+  "name": "johngreenfield.dev",
+  "version": "2.0.0",
+  "description": "NexusOS — Browser-based UNIX terminal emulator and portfolio for John Greenfield",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "bugs": {
+    "url": "https://github.com/johngreenfield/nexusos/issues"
+  },
+  "homepage": "https://github.com/johngreenfield/nexusos#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4"
+  },
+  "dependencies": {
+    "idb-keyval": "^6.3.0"
+  }
+}

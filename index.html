@@ -1,69 +1,100 @@
-﻿<!DOCTYPE html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
-    <meta name="theme-color" content="#996600" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="mobile-web-app-capable" content="yes" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffb000" />
     <meta name="author" content="John Greenfield" />
-    <meta name="description" content="Welcome to SpherisOS, a commandline terminal emulator for the Web. Developed by John Greenfield" />
-    <meta name="keywords" content="John Greenfield, Web Development, SpherisOS, web, development, chrome, terminal" />
-    <title>SpherisOS</title>
-    <link rel="stylesheet" media="all" href="assets/css/app.css" />
-    <link rel="manifest" href="manifest.json" />
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+    <meta name="description"
+        content="NexusOS — A browser-based UNIX terminal emulator and portfolio for John Greenfield." />
+    <meta name="keywords"
+        content="John Greenfield, Nexus Labs, NexusOS, UNIX, Terminal, Portfolio, Full-Stack Developer, TypeScript" />
+
+    <title>NexusOS — John Greenfield</title>
+
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 </head>
+
 <body>
-    <aside id="help" class="modal hidden">
-        <section>
+    <!-- Help & Shortcuts Modal -->
+    <aside id="help" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <section class="modal-content">
+            <div class="modal-header">
+                <h2 id="help-title">NEXUS-OS / MANUAL</h2>
+                <button class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
             <div>
-                <h1>SpherisOS</h1>
-                <p>A Command-line terminal shell built with HTML5 and JavaScript.</p>
+                <p><strong>Welcome to NexusOS</strong> — a browser-based UNIX terminal emulator and portfolio for
+                    <strong>John Greenfield</strong> &lt;<a class="hyperlink"
+                        href="mailto:john@nexuslabs.solutions">john@nexuslabs.solutions</a>&gt;.</p>
+                <p class="dim">Type commands directly into the terminal or click on any directory, file, or quick
+                    command in the output to paste it.</p>
+
+                <h3 style="margin-top: 1rem; color: var(--crt-prompt);">Keyboard Shortcuts</h3>
+                <table class="shortcuts-table">
+                    <tr>
+                        <td><kbd>&lt;Esc&gt;</kbd></td>
+                        <td>Toggle this help manual</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>&lt;Tab&gt;</kbd></td>
+                        <td>Autocomplete command or file path</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>&uarr; / &darr;</kbd></td>
+                        <td>Navigate command history</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>&lt;Ctrl&gt; + l</kbd></td>
+                        <td>Clear terminal screen</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>&lt;Ctrl&gt; + c</kbd></td>
+                        <td>Cancel current input or running process</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>&lt;Ctrl&gt; + s</kbd></td>
+                        <td>Toggle CRT screen flicker effect</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>&lt;Ctrl&gt; + f</kbd></td>
+                        <td>Toggle fullscreen mode</td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-top: 1rem; color: var(--crt-prompt);">Quick Command Tips</h3>
                 <p>
-                    The aim of SpherisOS is to showcase some of the more advanced features<br />
-                    of HTML5 as well as experimental features of Google Chrome, while also tipping it's hat<br />
-                    to command-line user interfaces both new and old.
+                    • <code>cd portfolio && ls</code> : Browse project showcases<br>
+                    • <code>cat about.md</code> : Read John's background & capabilities<br>
+                    • <code>theme green</code> : Switch to Green Matrix CRT phosphor<br>
+                    • <code>neofetch</code> : Display retro system info
                 </p>
-                <p>By: John Greenfield &lt;john@john-greenfield.co.uk&gt;</p>
-            </div>
-            <div>
-                <span onclick="toggleModal('#help')" id="close">x</span>
-                <h2>Keyboard shortcuts</h2>
-                <div class="shortcuts">
-                    <p><strong>&lt;esc&gt;</strong> : Toggle this help menu</p>
-                    <p><strong>&lt;ctrl&gt; + s</strong> : Toggle CRT monitor flicker effect</p>
-                    <p><strong>&lt;ctrl&gt; + f</strong> : Toggle FullScreen mode</p>
-                    <p><s><strong>&lt;ctrl&gt; + d</strong> : Exit the terminal</s></p>
-                    <p><strong>&lt;ctrl&gt; + l</strong> : Clear the screen</p>
-                    <p><s><strong>&lt;tab&gt;</strong> : Auto-complete your command</s></p>
-                    <p><strong>&uarr;</strong> : Show your previous command</p>
-                    <p><strong>&darr;</strong> : Show your next command</p>
-                </div>
             </div>
         </section>
     </aside>
 
-    <aside id="install" class="modal hidden">
-        <section>
-            <div>
-                <h2>Install SpherisOS Locally</h2>
-                <p>Click the button below to install SpherisOS locally.</p>
-            </div>
-            <div>
-                <span onclick="toggleModal('#install')" id="close">x</span>
-                <button id="buttonInstall" class="button">Install SpherisOS</button>
-            </div>
-        </section>
-    </aside>
+    <!-- CRT Visual Overlays -->
+    <div class="interlace" aria-hidden="true"></div>
+    <div class="crt-vignette" aria-hidden="true"></div>
 
-    <div class="interlace"></div>
+    <!-- Main Terminal Container -->
     <div id="container" class="flicker"></div>
 
-    <script type="text/javascript" src="terminal.js"></script>
-    <script type="text/javascript" src="init.js"></script>
-    <noscript>
+    <!-- Mobile Virtual Control Bar -->
+    <nav class="mobile-controls" aria-label="Mobile terminal shortcuts">
+        <button id="mobile-tab" class="mobile-btn">TAB</button>
+        <button id="mobile-up" class="mobile-btn">&uarr;</button>
+        <button id="mobile-down" class="mobile-btn">&darr;</button>
+        <button id="mobile-clear" class="mobile-btn">CLS</button>
+        <button id="mobile-esc" class="mobile-btn">HELP</button>
+    </nav>
 
-    </noscript>
+    <!-- Vite Application Entry Point -->
+    <script type="module" src="/src/main.ts"></script>
 </body>
+
 </html>

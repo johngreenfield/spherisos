@@ -1,0 +1,17 @@
+=============================================================================
+  NEXUS-OS (UNIX Terminal Workstation) — johngreenfield.dev
+  Kernel v2.60-RELEASE (x86_64-wasm-vfs) • Built with TypeScript & Vite
+=============================================================================
+
+  Welcome to the personal developer environment of John Greenfield.
+  Type 'help' for available commands or 'neofetch' for system info.
+
+  Quick Navigation:
+    • Browse projects:  cd portfolio && ls
+    • Read bio:         cat about.md
+    • Contact channels: cat contact.txt
+    • Change themes:    theme green | cyberpunk | linux | c64 | amber
+    • Reset filesystem: reset-fs
+
+  Tip: Click any file or directory name to paste it into your command line
+=============================================================================

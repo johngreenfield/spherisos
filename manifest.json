@@ -1,20 +1,22 @@
-﻿{
-  "name": "SpherisOS",
+{
+  "name": "NexusOS",
+  "short_name": "NexusOS",
+  "description": "Browser-based UNIX terminal emulator and portfolio for John Greenfield",
   "icons": [
-      {
-          "src": "./android-chrome-192x192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-      },
-      {
-          "src": "./android-chrome-512x512.png",
-          "sizes": "512x512",
-          "type": "image/png"
-      }
+    {
+      "src": "./android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ],
   "start_url": "index.html",
-  "theme_color": "#996600",
-  "background_color": "#000000",
+  "theme_color": "#ffb000",
+  "background_color": "#0c0800",
   "display": "standalone",
-  "orientation": "landscape"
+  "orientation": "any"
 }
